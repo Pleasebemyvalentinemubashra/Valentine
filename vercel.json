@@ -1,0 +1,8 @@
+{
+  "buildCommand": "composer install",
+  "functions": {
+    "send_mail.php": {
+      "runtime": "php-8.3"
+    }
+  }
+}
