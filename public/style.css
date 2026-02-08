@@ -2,7 +2,8 @@ html, body {
     margin: 0 !important;
     padding: 0 !important;
     overflow: hidden;
-    cursor: url('./images/pointer.png'), auto;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="%23ff69b4" d="M0 0l8 24l6-6 8 8 2-2-8-8 6-6z"/></svg>') 0 0, auto;
+    background: #111;
 }
 
 canvas {
@@ -14,21 +15,71 @@ canvas {
 #valentinesButton {
     display: none;
     position: absolute;
-    background-color: #2d2dff;
-    border: 2px solid #2d2dff;
+    background-color: #ff69b4;
+    border: 3px solid #ff69b4;
     color: #fff;
-    cursor: pointer;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="%23ff69b4" d="M0 0l8 24l6-6 8 8 2-2-8-8 6-6z"/></svg>') 0 0, pointer;
     height: 50px;
     font-size: 16px;
     font-family: "Comic Sans MS", cursive, sans-serif;
     border-radius: 10px;
-    top: calc(50% + 150px); /* Adjust based on canvas height and text position */
+    top: calc(50% + 150px);
     left: 50%;
     transform: translateX(-50%);
-    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
-  }
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.6), 0 0 40px rgba(255, 105, 180, 0.3), 0 0 60px rgba(255, 105, 180, 0.2);
+    font-weight: bold;
+    animation: buttonGlow 2s ease-in-out infinite;
+}
 
-  #valentinesButton:hover {
-    background-color: #1f1faa;
-    color: #eee;
+@keyframes buttonGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 105, 180, 0.6), 0 0 40px rgba(255, 105, 180, 0.3), 0 0 60px rgba(255, 105, 180, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(255, 105, 180, 0.8), 0 0 60px rgba(255, 105, 180, 0.5), 0 0 90px rgba(255, 105, 180, 0.3);
+    }
+}
+
+#valentinesButton:hover {
+    background-color: #ff1493;
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.8), 0 0 60px rgba(255, 105, 180, 0.5);
+    transform: translateX(-50%) scale(1.05);
+}
+
+.love_word {
+    color: #ff69b4;
+    font-size: 1.4rem;
+    transform: translateY(-100%) rotateZ(-30deg);
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.8), 0 0 20px rgba(255, 105, 180, 0.5);
+    letter-spacing: 2px;
+    white-space: nowrap;
+    position: absolute;
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    pointer-events: none;
+    opacity: 0.9;
+    animation: wordGlow 2s ease-in-out infinite;
+}
+
+@keyframes wordGlow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(255, 105, 180, 0.8), 0 0 20px rgba(255, 105, 180, 0.5), 0 0 30px rgba(255, 105, 180, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 15px rgba(255, 105, 180, 1), 0 0 30px rgba(255, 105, 180, 0.8), 0 0 50px rgba(255, 105, 180, 0.5);
+    }
+}
+
+.love_horizontal {
+    animation: horizontal 10000ms infinite alternate ease-in-out;
+    animation-delay: calc(var(--i) * -300ms);
+}
+
+@keyframes horizontal {
+    0% {
+        transform: translateX(-100vw) rotateZ(-30deg);
+    }
+    100% {
+        transform: translateX(100vw) rotateZ(30deg);
+    }
 }
